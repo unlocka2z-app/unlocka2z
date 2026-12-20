@@ -546,12 +546,9 @@ jobs:
       - name: Build Debug APK
         working-directory: android
         run: |
-          if [ -s "gradle/wrapper/gradle-wrapper.jar" ] && [ -f "gradlew" ]; then
-            chmod +x gradlew
-            ./gradlew assembleDebug --no-daemon --stacktrace
-          else
-            gradle assembleDebug --no-daemon --stacktrace
-          fi
+          java -version
+          gradle --version
+          gradle assembleDebug --no-daemon --stacktrace
 
       - name: Verify APK output
         run: ls -lh android/app/build/outputs/apk/debug/app-debug.apk
