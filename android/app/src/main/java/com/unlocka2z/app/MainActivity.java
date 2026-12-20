@@ -27,6 +27,10 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        if (getBridge() == null) {
+            return;
+        }
+
         // Style status bar to match app theme
         getWindow().setStatusBarColor(Color.parseColor("#059669"));
         WindowInsetsControllerCompat controller =
@@ -61,10 +65,7 @@ public class MainActivity extends BridgeActivity {
                     if (uri == null) {
                         return false;
                     }
-                    if (handleExternalOrSpecialUrl(uri)) {
-                        return true;
-                    }
-                    return false;
+                    return handleExternalOrSpecialUrl(uri);
                 }
 
                 @Override
@@ -115,6 +116,7 @@ public class MainActivity extends BridgeActivity {
                             if (target != null && !handleExternalOrSpecialUrl(target)) {
                                 view.loadUrl(target.toString());
                             }
+                            innerView.destroy();
                             return true;
                         }
                     });

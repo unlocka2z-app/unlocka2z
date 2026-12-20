@@ -12204,11 +12204,15 @@ function generateGitHubActionsWorkflow(config) {
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
+
+permissions:
+  contents: read
 
 jobs:
   build-apk:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -12225,8 +12229,16 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Setup Android SDK 35
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses > /dev/null || true
+
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build web assets
         run: npm run build
@@ -12237,18 +12249,23 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+          echo "sdk.dir=\${ANDROID_HOME:-\$ANDROID_SDK_ROOT}" > android/local.properties
 
       - name: Build Debug APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Verify APK output
+        run: ls -lh android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${sanitizePackageId(config.packageId).replace(/\./g, "-")}-v${config.versionName}-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
 `;
 }
 function generatePackageJsonSnippet(config) {
@@ -15511,6 +15528,7 @@ async function downloadFileAsBlob(filename, content) {
 async function downloadProjectZip(config, files) {
 	const zip = new import_jszip_min.default();
 	for (const file of files) zip.file(file.path, file.content);
+	zip.file(".npmrc", "legacy-peer-deps=true\n");
 	if (config.mode === "bundled") {
 		const starterHtml = `<!doctype html>
 <html lang="bn">

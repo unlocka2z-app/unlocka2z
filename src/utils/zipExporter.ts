@@ -23,6 +23,8 @@ export async function downloadProjectZip(
     zip.file(file.path, file.content);
   }
 
+  zip.file('.npmrc', 'legacy-peer-deps=true\n');
+
   // Add a clean minimal starter web page for bundled offline apps
   if (config.mode === 'bundled') {
     const starterHtml = `<!doctype html>
