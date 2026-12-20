@@ -520,9 +520,9 @@ jobs:
           java-version: 21
 
       - name: Setup Android SDK 35
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
-          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses > /dev/null || true
