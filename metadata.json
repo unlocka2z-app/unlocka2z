@@ -1,0 +1,6 @@
+{
+  "name": "Capacitor APK Studio",
+  "description": "ওয়েবসাইটকে ব্রাউজার ছাড়াই আলাদা অ্যান্ড্রয়েড অ্যাপ (APK) বানানোর জন্য Capacitor কনফিগারেশন ও রেডি-টু-বিল্ড প্রজেক্ট জেনারেটর।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

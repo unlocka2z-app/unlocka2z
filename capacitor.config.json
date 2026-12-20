@@ -1,0 +1,21 @@
+{
+  "appId": "com.unlocka2z.app",
+  "appName": "UnlockA2Z",
+  "webDir": "dist",
+  "server": {
+    "url": "https://unlocka2z.pages.dev/",
+    "androidScheme": "https",
+    "cleartext": false,
+    "allowNavigation": [
+      "unlocka2z.pages.dev",
+      "*.unlocka2z.pages.dev",
+      "*.pages.dev"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#0F172A"
+  }
+}
